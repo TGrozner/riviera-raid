@@ -120,6 +120,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 .unit.selected{transform:translateY(-7px);border-color:#fff1b1;box-shadow:0 0 0 2px #ffb528,0 5px 0 #783925}
 .unit.selected .cover{background:var(--light)}
 .unit.selected span{color:#ffdc81}
+.unit.suggested{border-color:var(--sand);box-shadow:0 0 0 2px var(--sun),0 4px 0 #783925}
 .unit.dry{border-color:#393c58}
 /* Dim a depleted card with one veil. Filtering the large artwork forced
    an extra compositor pass on the first purchase in Chrome. */
@@ -147,6 +148,9 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 .reach{stroke:#ffdf86;stroke-width:1.4;fill:#ffcc4f1c}
 #carry{position:absolute;z-index:7;top:0;left:0;width:54px}
 #field>*{position:absolute;top:0;left:0}
+.rally{z-index:1;min-width:44px;text-align:center;padding:4px 8px;background:#ffe291;color:#17152b;border:2px solid #21162f;
+  border-radius:7px;box-shadow:0 2px 3px #090719ab;font:italic 800 clamp(17px,4.7vw,22px)/1 Quai,sans-serif;
+  text-transform:uppercase;letter-spacing:.03em}
 .flag{padding:.49em .93em;background:#0b0c25ef;clip-path:var(--slant);font-size:1.16em}
 .flag.current{color:var(--sand);border-bottom:3px solid}
 .goal{display:flex;align-items:center;gap:5px;width:max-content;padding:4px 11px 5px;
@@ -358,7 +362,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 #skip{position:absolute;top:var(--t);right:var(--r);z-index:5;clip-path:var(--slant);
   padding:0 16px;min-height:44px;background:#090a21b8}
 </style>
-  <script defer src="./raid.js?v=5df92949712d"></script>
+  <script defer src="./raid.js?v=eb0766763534"></script>
 </head>
 <body>
   <canvas id="world" aria-label="Riviera Raid, assaut des robots"></canvas>
