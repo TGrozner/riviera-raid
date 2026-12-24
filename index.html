@@ -118,9 +118,6 @@ kbd{background:#41385e;text-align:center;padding:5px;border-bottom:2px solid #6c
 #stick{width:45%;height:45%;display:block;border:1px solid #cefffecc;border-radius:50%;background:#5ef6e871;box-shadow:inset 0 0 0 4px #0f173330}
 #touch [data-action=shoot]{right:var(--right)}
 #touch [data-action=shoot] svg{width:50%;height:50%}
-#touch [data-action=left],#touch [data-action=right]{bottom:calc(var(--bot) + var(--stick) + 10px)}
-#touch [data-action=left]{left:var(--left)}
-#touch [data-action=right]{left:calc(var(--left) + var(--stick) - 46px)}
 .touch #radar{top:var(--top);bottom:auto}
 .touch #radar canvas{width:clamp(80px,15vmin,113px)}
 .touch nav{right:calc(var(--right) + clamp(94px,17vmin,132px))}
@@ -184,7 +181,6 @@ kbd{background:#41385e;text-align:center;padding:5px;border-bottom:2px solid #6c
 }
 @media(max-width:680px) and (min-height:540px){
  .touch #touch [data-action=move],.touch #touch [data-action=shoot]{bottom:calc(var(--bot) + 63px)}
- .touch #touch [data-action=left],.touch #touch [data-action=right]{bottom:calc(var(--bot) + var(--stick) + 76px)}
  .touch footer{left:50%;right:auto;transform:translateX(-50%);bottom:var(--bot)}
  .touch .weapon{width:clamp(56px,18vw,82px)}
  .touch #trial,.touch #keys{bottom:calc(var(--bot) + 73px)}
@@ -206,8 +202,33 @@ kbd{background:#41385e;text-align:center;padding:5px;border-bottom:2px solid #6c
  .resume [data-action=resume]{width:138px;font-size:12px}
  .resume button{width:44px}
 }
+.touch{--stick:clamp(94px,26vmin,124px);--hand:clamp(22px,6.6vmin,42px)}
+.touch #touch button{border:2px solid #fff4dba3;background:#0d0e30a3;box-shadow:0 2px 6px #09072166,inset 0 0 0 4px #0e0a2dae;overflow:visible}
+.touch #touch [data-action=move]{left:calc(var(--left) + var(--hand));border-color:#9cfff2b3}
+.touch #touch [data-action=shoot]{right:calc(var(--right) + var(--hand));border-color:#ffc2acdf;background:radial-gradient(circle,#fe4a64d4 0 45%,#33132ca6 47%)}
+.touch #touch [data-action=shoot].held{background:#ff5865b3}
+#stick{width:52%;height:52%;background:#69f5e1a3;box-shadow:inset 0 0 0 4px #31abc177,0 3px #12253f}
+#stick:before,#stick:after{content:'';position:absolute;inset:45% 21%;background:#eafffa;opacity:.72}
+#stick:after{transform:rotate(90deg)}
+#stick{position:relative}
+#trigger{position:relative;display:grid;place-items:center;gap:3px;width:62%;height:62%;border-radius:50%;background:#f1315a;box-shadow:0 3px #971442,inset 0 0 0 2px #ffbb9b;color:#fff4db;font-style:normal;padding:11% 0}
+#touch [data-action=shoot] #trigger svg{width:52%;height:auto;max-height:28px}
+#trigger b{font:900 italic 11px/1 Arial;letter-spacing:.06em}
+#touch [data-action=shoot]:before,#touch [data-action=shoot]:after{content:'';position:absolute;left:8%;top:44%;width:7px;height:7px;border:solid #ffd3bc;border-width:2px 0 0 2px;transform:rotate(-45deg)}
+#touch [data-action=shoot]:after{left:auto;right:8%;transform:rotate(135deg)}
+#touch [data-action=shoot].turning{border-color:var(--gold)}
+#touch [data-action=move].boost{border-color:var(--cyan)}
+#cross[data-yaw=left] span:before,#cross[data-yaw=right] span:before{content:'';position:absolute;top:-2px;left:-18px;width:10px;height:10px;border:solid var(--cyan);border-width:3px 0 0 3px;transform:rotate(-45deg)}
+#cross[data-yaw=right] span:before{left:15px;transform:rotate(135deg)}
+@media(orientation:landscape){
+ .touch #touch [data-action=shoot],.touch #touch [data-action=move]{bottom:calc(var(--bot) + 6vmin)}
+}
+@media(orientation:portrait){
+ .touch #touch [data-action=shoot]{right:var(--right)}
+ .touch #touch [data-action=move]{left:var(--left)}
+}
 </style>
-  <script defer src="./raid.js?v=03f13827636f"></script>
+  <script defer src="./raid.js?v=96c2acab7e0d"></script>
 </head>
 <body>
   <canvas id="world" aria-label="Riviera Raid, vol au-dessus des deux îles"></canvas>
