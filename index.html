@@ -92,7 +92,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 #guide.charge{background:#100f25ee;color:var(--sand);font:600 clamp(14px,4vw,16px)/1.2 Board,sans-serif;letter-spacing:0;text-transform:none}
 #guide:not(.charge):after,.goal:after{content:'';position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);
   width:16px;height:8px;clip-path:polygon(0 0,100% 0,50% 100%);background:inherit}
-.dragging #tip span,#tip.valid span{display:none}
+#tip.valid span{display:none}
 .prime{font-size:1.38em;min-height:calc(var(--key) * 1.24);background:linear-gradient(#ffe49c,#ffbe45 74%);
   color:#182039;gap:.75em;padding:0 1.22em}
 .prime svg{width:1.05em;height:1.05em}
@@ -151,6 +151,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 .perch{stroke:#ffe09a;stroke-width:3;fill:#ffcb491f}
 .reach{stroke:#ffdf86;stroke-width:1.4;fill:#ffcc4f1c}
 #carry{position:absolute;z-index:7;top:0;left:0;width:54px}
+#carry[data-id="turret"],#carry[data-id="mortar"]{width:44px}
 #carry .art{opacity:.68}
 #field>*{position:absolute;top:0;left:0}
 .rally{z-index:1;min-width:44px;text-align:center;padding:4px 8px;background:#ffe291;color:#17152b;border:2px solid #21162f;
@@ -176,7 +177,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 .life.shock b{background:#dc78ff}
 #note,#trial{left:50%;transform:translateX(-50%);text-align:center;top:calc(var(--t) + var(--key) + 10px);padding:6px 10px;
   font-size:.84em;background:#0a0b22ed;color:var(--paper);clip-path:var(--slant)}
-#note{top:25%;z-index:7;color:white;font-size:clamp(15px,3.8vmin,18px);width:max-content;max-width:94vw}
+#note{top:25%;z-index:7;color:white;text-wrap:balance;font-size:clamp(15px,3.8vmin,18px);width:max-content;max-width:94vw}
 #pause{position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;background:#080821a3;z-index:6}
 .overlay> :not(#pause,#note){visibility:hidden}
 .sheet{display:grid;align-content:center;gap:8px;width:min(350px,92vw);background:#10122cf7;border:1px solid #44445c;
@@ -299,6 +300,9 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
  #tip span{font-size:clamp(14px,3.8vw,16px)}
  #note,#trial{top:calc(var(--t) + 4.65em + var(--key) + 6px)}
  #tip[hidden]~#note{top:calc(var(--t) + 62px);max-width:calc(100vw - 114px)}
+ /* A two-line order can coincide with a hit on the far HQ. Put
+    its number on the facade while the band above it is occupied. */
+ #hud:has(> #note:not([hidden]),> #tip:not([hidden])) .goal.side1{top:40px}
 }
 @media(max-width:610px){
  .camp,.camp.side1{height:45px;padding:4px 7px;gap:5px}
@@ -358,6 +362,8 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
  #power b{font-size:.97em}
  #power i{gap:1.5px}
  #trial{top:auto;bottom:var(--b);left:50%}
+ #hud[data-phase=fight]:not(.overlay) #tip[hidden]~#note{
+   top:auto;bottom:var(--b);left:var(--l);transform:none;text-align:left;max-width:min(23vw,272px)}
 }
 @media(min-aspect-ratio:6/5) and (max-height:540px){
  #squad{gap:4px}
@@ -384,7 +390,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 #skip{position:absolute;top:var(--t);right:var(--r);z-index:5;clip-path:var(--slant);
   padding:0 16px;min-height:44px;background:#090a21b8}
 </style>
-  <script defer src="./raid.js?v=f2a334157a14"></script>
+  <script defer src="./raid.js?v=e69d31f0576a"></script>
 </head>
 <body>
   <canvas id="world" aria-label="Riviera Raid, assaut des robots"></canvas>
