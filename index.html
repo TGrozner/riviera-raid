@@ -54,8 +54,8 @@ header{display:flex;align-items:center;justify-content:center;top:var(--t);left:
 .camp>div{flex:1}
 .camp>div>div,.camp b{display:flex;align-items:center;gap:.32em;justify-content:space-between}
 .camp strong{font-size:1.28em;letter-spacing:.03em}
-.camp span{font-size:.92em;color:white;line-height:1}
-.camp span small{font-size:.82em;letter-spacing:-.02em;color:#e3e7fb}
+.camp span{font-size:1.13em;color:white;line-height:1}
+.camp span small{font-size:.78em;letter-spacing:-.025em;color:#e3e7fb}
 .camp b{gap:.02em;min-width:1.85em;justify-content:center}
 .camp b svg{color:var(--sun);width:.93em;height:.93em}
 .camp b span{font-size:1em}
@@ -170,8 +170,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
   background:#080d26ee;border-radius:4px}
 .arrival svg{width:16px;height:16px}
 .arrival b{font:italic 800 clamp(16px,4.2vw,20px)/1 Quai,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff9ed}
-.life{height:clamp(4px,.54vmin,6px);width:clamp(17px,2.45vmin,34px);background:#211732;box-shadow:0 0 0 1px #070d23;border-radius:1px}
-.life.heavy,.life.tower{width:clamp(24px,3.6vmin,44px)}
+.life{background:#251830;box-shadow:0 0 0 1px #060b1e,0 1px 2px 1px #070b2180;border-radius:1px}
 .life b,.life i{display:block;background:var(--team);height:100%;transform-origin:left}
 .life i{height:2px;background:#fff2b0}
 .life.shock b{background:#dc78ff}
@@ -304,7 +303,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 @media(max-width:610px){
  .camp,.camp.side1{height:45px;padding:4px 7px;gap:5px}
  .camp strong{font-size:17px;letter-spacing:.015em}
- .camp span{font-size:15px}
+ .camp span{font-size:18px}
  .camp>svg{width:20px;height:20px}
  .camp b{min-width:22px}
  .camp b span{font-size:14px}
@@ -317,6 +316,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 }
 @media(max-width:370px){
  .camp,.camp.side1{padding:4px 5px;gap:3px}
+ .camp span{font-size:17px}
  .camp>svg{width:17px;height:17px}
  .camp b{min-width:20px}
  .camp b svg{width:11px;height:11px}
@@ -384,7 +384,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 #skip{position:absolute;top:var(--t);right:var(--r);z-index:5;clip-path:var(--slant);
   padding:0 16px;min-height:44px;background:#090a21b8}
 </style>
-  <script defer src="./raid.js?v=5f6fac7a8c00"></script>
+  <script defer src="./raid.js?v=f2a334157a14"></script>
 </head>
 <body>
   <canvas id="world" aria-label="Riviera Raid, assaut des robots"></canvas>
