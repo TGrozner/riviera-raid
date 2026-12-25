@@ -116,7 +116,9 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 .cover:before{content:'';position:absolute;inset:0 66% 0 14%;transform:skewX(-35deg);background:#ffffff19;box-shadow:3.3em 0 #ffffff12}
 .unit[data-id=swarm] .art{height:126%;top:-12%}
 .unit .art{position:absolute;height:99%;width:auto;left:51%;top:1%;transform:translateX(-50%);filter:drop-shadow(0 2px 1px #050a24aa)}
-.unit span{font-size:clamp(13px,1.3vw,19px);white-space:nowrap;line-height:1.13;margin:2px 2px 4px;letter-spacing:.025em}
+.unit span{font-size:clamp(13px,1.3vw,19px);white-space:nowrap;line-height:1.04;margin:2px 2px 5px;letter-spacing:.015em}
+.unit small{display:block;color:#cadbf7;text-transform:none;font:600 clamp(12px,1vw,15px)/1.1 Board,sans-serif;
+  letter-spacing:-.02em;white-space:normal;text-wrap:balance;margin-top:1px}
 .unit b{position:absolute;top:-5px;left:-5px;display:flex;align-items:center;justify-content:center;min-width:1.78em;height:1.38em;
   border-radius:7px;background:linear-gradient(#ffdf87,#ffba42);color:#201630;border:2px solid #1c1530;
   font:italic 800 clamp(20px,2.4vmin,25px)/1 Quai,sans-serif;box-shadow:0 1px 2px #140b2899}
@@ -284,9 +286,10 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
  .camp.side1{padding:.35em .62em}
 }
 @media(max-aspect-ratio:6/5),(max-width:555px){
- #squad{width:min(440px,92vw,47vh);gap:5px}
- .unit{aspect-ratio:1.11}
- .unit span{font-size:clamp(16px,5vw,20px)}
+ #squad{width:min(440px,94vw,max(322px,47vh));gap:5px}
+ .unit{aspect-ratio:.96;max-height:max(86px,15.7vh)}
+ .unit small{font-size:clamp(11px,min(3.28vw,1.66vh),14px)}
+ .unit span{font-size:clamp(16px,min(5vw,2.52vh),20px)}
  #power{height:22px;gap:4px;padding:0 1px}
  #power>span{font-size:14px}
  #power b{font-size:18px}
@@ -343,7 +346,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
  #clock time{font-size:1.7em}
  .camp,.camp.side1{width:100%;border-radius:8px;padding:.44em .59em;flex-direction:row}
  .camp.side1 i>*{transform-origin:left}
- #squad{width:clamp(110px,16vw,189px);left:auto;right:var(--r);transform:none}
+ #squad{width:clamp(120px,16vw,189px);left:auto;right:var(--r);transform:none}
  .unit.selected{transform:translateX(-7px)}
  #roster{display:grid;grid-template-columns:1fr;gap:clamp(5px,1vh,12px)}
  .unit{height:clamp(49px,15vh,146px);aspect-ratio:auto;width:100%}
@@ -367,13 +370,14 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 }
 @media(min-aspect-ratio:6/5) and (max-height:540px){
  #squad{gap:4px}
- #squad .unit{grid-template-columns:1fr 1fr;grid-template-rows:1fr;background:#11132b}
+ #squad .unit{grid-template-columns:minmax(0,43fr) minmax(0,57fr);grid-template-rows:1fr;background:#11132b}
  #squad .unit .art{height:auto;width:min(99%,14.8vh);left:51%;top:51%;transform:translate(-50%,-50%)}
  .unit .cover{background:color-mix(in srgb,var(--dark) 64%,var(--light));border-radius:8px 0 0 8px;box-shadow:inset 0 2px #fff1}
  .cover em{right:2px;font-size:16px;padding:1px 4px 2px}
- .unit span{font-size:clamp(11px,1.64vw,15px);margin:0 3px 0 0}
+ .unit span{font-size:clamp(12px,1.61vw,15px);margin:0 3px 0 0}
+ .unit small{font-size:clamp(11px,1.32vw,12px);line-height:1.04}
  .unit b{font-size:16px}
- .unit.defense:after{right:4px;top:2px;width:7px;height:9px}
+ .unit.defense:after{left:calc(43% - 9px);top:2px;width:7px;height:9px}
  #roster{gap:5px}
  #tip,#guide{width:24vw;padding:6px 9px}
  #tip strong{font-size:16px}
@@ -389,8 +393,56 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 #hud.film #squad{opacity:.83}
 #skip{position:absolute;top:var(--t);right:var(--r);z-index:5;clip-path:var(--slant);
   padding:0 16px;min-height:44px;background:#090a21b8}
+
+/* Free flight. Leave the entire middle of the screen clear. */
+#lab-entry,#workshop{z-index:7;color:var(--paper);font:600 14px/1.2 Board,sans-serif}
+#lab-entry{position:fixed;right:var(--r);top:var(--t);background:#121528d9;padding:0 16px}
+#workshop,#lab-field{position:fixed;inset:0;touch-action:none}
+#workshop{background:linear-gradient(180deg,#0c102451,transparent 11%,transparent 84%,#0c102465)}
+#lab-field{cursor:crosshair}
+.piloting #lab-field{cursor:none}
+.piloting .lab-top,.piloting [data-round][aria-pressed=false]{display:none}
+#workshop.piloting .lab-rounds button{pointer-events:none;color:#fff4d8;background:#0b0f23ba;font-size:17px;min-height:32px}
+.piloting .lab-info:not(.notice){animation:hide-flight-guide .35s 5s both}
+@keyframes hide-flight-guide{to{opacity:0}}
+#lab-sight{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;pointer-events:none;
+ border-radius:50%;border:2px solid #fff9da;box-shadow:0 0 0 1px #11112a,inset 0 0 0 1px #11112a}
+#lab-sight::after{content:"";position:absolute;inset:4px;background:white;border-radius:50%}
+.lab-top,.lab-foot,.lab-rounds{display:flex;gap:4px;justify-content:center}
+.lab-top{position:absolute;left:var(--l);top:var(--t)}
+.lab-foot{position:absolute;left:var(--l);right:var(--r);bottom:var(--b);flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#workshop button{background:#101531f2;padding:0 14px;min-height:44px;min-width:42px}
+#workshop button[aria-pressed=true]{color:#11142b;background:var(--sun)}
+#workshop button:active{transform:translateY(2px)}
+.lab-rounds button{font:italic 800 21px/1 Quai,sans-serif;text-transform:uppercase}
+.lab-rounds kbd{font:600 14px Board,sans-serif;opacity:.7}
+.lab-info{background:#0b0f23e6;border-radius:5px;padding:7px 12px;font-size:13px;
+ white-space:pre-wrap;text-align:center;pointer-events:none}
+#lab-stick,.lab-height{position:absolute;bottom:calc(var(--b) + 99px)}
+#lab-stick{left:var(--l);width:98px;height:98px;background:#0a0c235e;border:2px solid #fff8;border-radius:50%;display:grid;place-items:center}
+#lab-stick i{width:37px;height:37px;background:#fffc;border-radius:50%;pointer-events:none}
+.lab-height{right:var(--r);display:grid;gap:6px;font-size:23px}
+@media (max-width:760px){
+ #lab-entry,#workshop{font-size:12px}
+ #lab-entry{min-height:40px;padding:0 10px}
+ #workshop button{padding:0 8px;min-width:40px}
+ .lab-info{font-size:11px;padding:5px}
+ .lab-rounds{width:100%;max-width:442px}
+ .lab-rounds button{font-size:clamp(15px,4vw,19px);flex:1}
+ .lab-rounds kbd{display:none}
+}
+@media (max-width:370px){
+ #workshop button{padding:0 4px}
+}
+@media (max-height:530px){
+ #workshop:has(#lab-stick) .lab-info{display:none}
+ #lab-stick,.lab-height{bottom:calc(var(--b) + 25px)}
+ .lab-rounds{max-width:55vw}
+ .lab-rounds button{font-size:16px}
+ .lab-rounds kbd{display:none}
+}
 </style>
-  <script defer src="./raid.js?v=e69d31f0576a"></script>
+  <script defer src="./raid.js?v=21f13e849fd1"></script>
 </head>
 <body>
   <canvas id="world" aria-label="Riviera Raid, assaut des robots"></canvas>
