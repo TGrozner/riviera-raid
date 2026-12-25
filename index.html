@@ -92,7 +92,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 #guide.charge{background:#100f25ee;color:var(--sand);font:600 clamp(14px,4vw,16px)/1.2 Board,sans-serif;letter-spacing:0;text-transform:none}
 #guide:not(.charge):after,.goal:after{content:'';position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);
   width:16px;height:8px;clip-path:polygon(0 0,100% 0,50% 100%);background:inherit}
-.dragging #tip span{display:none}
+.dragging #tip span,#tip.valid span{display:none}
 .prime{font-size:1.38em;min-height:calc(var(--key) * 1.24);background:linear-gradient(#ffe49c,#ffbe45 74%);
   color:#182039;gap:.75em;padding:0 1.22em}
 .prime svg{width:1.05em;height:1.05em}
@@ -295,7 +295,11 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
  header{top:var(--t);width:min(100% - var(--l) - var(--r),570px)}
  .camp{flex:1;min-width:0;width:auto}
  nav{top:calc(var(--t) + 4.65em);bottom:auto}
+ #tip{top:calc(var(--t) + 4.15em + 4px);gap:1px;padding:3px 9px 4px;line-height:1}
+ #tip strong{font-size:clamp(18px,5vw,21px)}
+ #tip span{font-size:clamp(14px,3.8vw,16px)}
  #note,#trial{top:calc(var(--t) + 4.65em + var(--key) + 6px)}
+ #tip[hidden]~#note{top:calc(var(--t) + 62px);max-width:calc(100vw - 114px)}
 }
 @media(max-width:610px){
  .camp,.camp.side1{height:45px;padding:4px 7px;gap:5px}
@@ -306,6 +310,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
  .camp b span{font-size:14px}
  .camp i{height:7px}
  #clock{min-width:67px;height:52px;margin:0 -1px}
+ #tip{top:calc(var(--t) + 56px)}
  #clock small{font-size:13px;letter-spacing:.025em}
  #clock time{font-size:27px}
  #roster{gap:7px}
@@ -319,11 +324,11 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
  #clock{min-width:59px}
  #clock time{font-size:25px}
  .unit span{letter-spacing:.01em}
- #tip{padding:5px 8px 6px}
- #tip span{font-size:13px}
+ #tip{padding-inline:6px}
 }
 @media(max-width:350px){
  .camp>svg{display:none}
+ #tip strong{letter-spacing:0}
 }
 @media(min-aspect-ratio:6/5) and (min-width:556px){
  header{top:var(--t);left:var(--l);transform:none;
@@ -379,7 +384,7 @@ nav button{color:var(--paper);background:#11142ceb;border:1px solid #484966;
 #skip{position:absolute;top:var(--t);right:var(--r);z-index:5;clip-path:var(--slant);
   padding:0 16px;min-height:44px;background:#090a21b8}
 </style>
-  <script defer src="./raid.js?v=4fc6bcf6755c"></script>
+  <script defer src="./raid.js?v=5f6fac7a8c00"></script>
 </head>
 <body>
   <canvas id="world" aria-label="Riviera Raid, assaut des robots"></canvas>
